@@ -6,6 +6,12 @@
 
 - Importing the ES module build from node -e, node -p or a script piped to Node no longer resolves files and dependencies from the current directory (or crashes); it now behaves as it does from a script file.
 
+## [2.3.1] - 2026-11-16
+
+### Changed
+
+- Temporary files are written directly under `<temp folder>/<name>/`, without the extra subfolder per working directory.
+
 ## [2.3.0] - 2026-10-09
 
 ### Fixed

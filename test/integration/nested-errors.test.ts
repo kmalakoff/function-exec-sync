@@ -31,7 +31,7 @@ describe('nested callback errors', () => {
       const error = caught as Error & { errors: (Error & { status?: number; stderr?: string; code?: string; path?: string; details?: { error: Error } })[]; worker: string; pid: number };
       assert.equal(error.message, 'operation and cleanup failed');
       assert.notEqual(error.pid, process.pid);
-      assert.equal(path.basename(error.worker), route === 'default' && canLoadESM ? 'runFunction.mjs' : 'runFunction.cjs');
+      assert.equal(path.basename(error.worker), route === 'default' && canLoadESM ? 'run-function.mjs' : 'run-function.cjs');
       assert.equal(error.errors.length, 2);
       const operation = error.errors[0];
       const cleanup = error.errors[1];
@@ -81,7 +81,7 @@ describe('standard errors across the process boundary', () => {
           assert.strictEqual(error.nativeAggregate, version[0] >= 15);
           assert.strictEqual(error.nativeCause, version[0] > 16 || (version[0] === 16 && version[1] >= 9));
           if (process.env.ERROR_TRANSPORT_CHILD_VERSION) assert.strictEqual(error.version, process.env.ERROR_TRANSPORT_CHILD_VERSION);
-          assert.strictEqual(path.basename(error.worker), child === process.execPath && route === 'default' && canLoadESM ? 'runFunction.mjs' : 'runFunction.cjs');
+          assert.strictEqual(path.basename(error.worker), child === process.execPath && route === 'default' && canLoadESM ? 'run-function.mjs' : 'run-function.cjs');
           assert.strictEqual(Object.getOwnPropertyDescriptor(error, 'cause') !== undefined, kind !== 'absent');
           if (kind === 'absent') return;
           assert.strictEqual(Object.getOwnPropertyDescriptor(error, 'cause')?.enumerable, false);

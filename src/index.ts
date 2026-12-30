@@ -19,11 +19,11 @@ const __dirname = path.dirname(typeof __filename !== 'undefined' && __filename !
 // Worker paths:
 // - ESM worker: can load ESM modules via import() on Node 12+
 // - CJS worker: loads CJS modules only, works on Node 0.8+
-const esmWorker = path.join(__dirname, '..', 'esm', 'workers', 'runFunction.mjs');
-const cjsWorker = path.join(__dirname, '..', 'cjs', 'workers', 'runFunction.cjs');
+const esmWorker = path.join(__dirname, '..', 'esm', 'workers', 'run-function.mjs');
+const cjsWorker = path.join(__dirname, '..', 'cjs', 'workers', 'run-function.cjs');
 
 import type { ExecWorkerOptions } from './types.ts';
-import unlinkSafe from './unlinkSafe.ts';
+import unlinkSafe from './unlink-safe.ts';
 
 interface NodeJSEnv extends NodeJS.ProcessEnv {
   NODE_OPTIONS?: string;
